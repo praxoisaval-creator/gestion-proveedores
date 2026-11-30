@@ -1612,6 +1612,9 @@ act=function(a,i,v,t,r){switch(a){
  }
  return _actI(a,i,v,t,r)};
 
+/* enlace de vinculación: ...#gmail=<datos> guarda la conexión en este navegador */
+setTimeout(function(){try{var m=/^#gmail=(.+)$/.exec(location.hash);if(!m)return;var o=JSON.parse(atob(decodeURIComponent(m[1])));if(o&&o.u&&o.k&&/^https:\/\/script\.google\.com\//.test(o.u)){S.cfg.gas=o.u;S.cfg.gtk=o.k;save();history.replaceState(null,"",location.pathname+location.search);R();toast("Gmail vinculado a la app.")}}catch(e){}},400);
+
 /* ===== v5: acciones, ejemplo guiado y autopiloto ===== */
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function cobroBlocks(r){var pr=pv(r.os.pid)||{},b=[];b.push({t:"hdr",title:"CUENTA DE COBRO",sub:pr.n+" · "+fd(S.hoy)});
